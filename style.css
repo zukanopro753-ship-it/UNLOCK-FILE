@@ -1,0 +1,224 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(270deg, #ff0047, #2c34c7, #00f7ff, #ff0047);
+  background-size: 800% 800%;
+  animation: rainbowBackground 20s ease infinite;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 10px;
+}
+
+.container {
+  background: rgba(0,0,0,0.6);
+  padding: 20px 30px;
+  border-radius: 15px;
+  width: 380px;
+  box-shadow: 0 0 15px #00f7ff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Rainbow background animation */
+@keyframes rainbowBackground {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Rainbow blinking text */
+.rainbow-text {
+  background: linear-gradient(45deg, #ff0047, #2c34c7, #00f7ff, #ff0047);
+  background-size: 400% 400%;
+  animation: rainbowText 7s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+@keyframes rainbowText {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Log box */
+.log {
+  background: rgba(255,255,255,0.1);
+  height: 80px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  margin-bottom: 15px;
+  font-family: monospace;
+  user-select: none;
+}
+
+/* Input blinking border */
+.blinking-border {
+  border: 2px solid #00f7ff;
+  animation: blinkingBorder 1.5s infinite;
+  outline: none;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-size: 1rem;
+  padding: 8px 10px;
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: border-color 0.3s ease;
+}
+
+@keyframes blinkingBorder {
+  0%, 100% { border-color: #00f7ff; }
+  50% { border-color: #ff0047; }
+}
+
+/* Button blinking */
+.blinking-button {
+  width: 100%;
+  background: linear-gradient(45deg, #ff0047, #2c34c7, #00f7ff);
+  background-size: 400% 400%;
+  animation: rainbowBackground 7s ease infinite;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 10px 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.blinking-button:hover {
+  box-shadow: 0 0 15px #00f7ff;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Status text */
+.status-online {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.status-offline {
+  color: #f44336;
+  font-weight: 600;
+}
+
+/* Avatar */
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 15px auto;
+  display: block;
+  border: 3px solid #00f7ff;
+  animation: blinkingBorder 1.5s infinite;
+}
+
+/* Functions list */
+.func-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.func-list label {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.func-list input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.func-list input[type="checkbox"]:disabled + span,
+.func-list input[type="checkbox"]:disabled + label {
+  color: #555;
+  cursor: not-allowed;
+}
+
+/* Open game button */
+.open-game-btn {
+  margin-top: 15px;
+  background-color: #00f7ff;
+  color: #000;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 10px 0;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00f7ff;
+  transition: background-color 0.3s ease;
+}
+
+.open-game-btn:hover {
+  background-color: #00c1e0;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0,0,0,0.8);
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scrollbar style for log */
+.log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.log::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.log::-webkit-scrollbar-thumb {
+  background: #00f7ff;
+  border-radius: 3px;
+}
